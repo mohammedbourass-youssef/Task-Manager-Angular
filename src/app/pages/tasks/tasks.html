@@ -1,0 +1,60 @@
+<div class="relative mb-4 max-w-md">
+  <svg
+    class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+    />
+  </svg>
+  <input
+    type="text"
+    (input)="onSearchChange($event)"
+    placeholder="Search tasks..."
+    class="w-full pl-9 pr-4 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+  />
+</div>
+
+<div class="inline-flex items-center gap-1 bg-gray-100 p-1 rounded-lg mb-6">
+  <button
+    type="button"
+    (click)="setFilter(FilterType.All)"
+    class="px-4 py-1.5 text-sm font-medium rounded-md cursor-pointer transition-colors"
+    [class]="currentFilter() === FilterType.All
+      ? 'bg-white text-blue-600 shadow-sm'
+      : 'text-gray-600 hover:text-gray-900'"
+  >
+    All
+  </button>
+
+  <button
+    type="button"
+    (click)="setFilter(FilterType.completed)"
+    class="px-4 py-1.5 text-sm font-medium rounded-md cursor-pointer transition-colors"
+    [class]="currentFilter() === FilterType.completed
+      ? 'bg-white text-blue-600 shadow-sm'
+      : 'text-gray-600 hover:text-gray-900'"
+  >
+    Completed
+  </button>
+
+  <button
+    type="button"
+    (click)="setFilter(FilterType.inprogress)"
+    class="px-4 py-1.5 text-sm font-medium rounded-md cursor-pointer transition-colors"
+    [class]="currentFilter() === FilterType.inprogress
+      ? 'bg-white text-blue-600 shadow-sm'
+      : 'text-gray-600 hover:text-gray-900'"
+  >
+    In Progress
+  </button>
+</div>
+
+@for (task of filtredTasks(); track task.id) {
+  <app-task-list-item [task]="task"></app-task-list-item>
+}

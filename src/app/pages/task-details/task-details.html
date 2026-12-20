@@ -1,0 +1,46 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  @if (task(); as currentTask) {
+    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-medium text-gray-400">
+            Task #{{ currentTask.id }}
+          </span>
+          <h1 class="mt-1 text-2xl font-bold text-gray-900">
+            {{ currentTask.title }}
+          </h1>
+        </div>
+
+        <span
+          class="shrink-0 px-3 py-1 text-xs font-medium rounded-full"
+          [class]="currentTask.completed
+            ? 'bg-green-100 text-green-700'
+            : 'bg-yellow-100 text-yellow-700'"
+        >
+          {{ currentTask.completed ? 'Done' : 'Pending' }}
+        </span>
+      </div>
+
+      <p class="mt-4 text-gray-600 leading-relaxed">
+        {{ currentTask.description }}
+      </p>     
+    </div>
+  } @else {
+    <div class="bg-white border border-gray-200 rounded-xl p-8 text-center shadow-sm">
+      <h1 class="text-xl font-bold text-gray-900">Task Not Found</h1>
+      <p class="mt-2 text-sm text-gray-500">
+        This task doesn't exist or may have been deleted.
+      </p>
+    </div>
+  }
+
+  <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+        <button
+          routerLink="/"
+          type="button"
+          class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer"
+        >
+          Back to Tasks
+        </button>
+      </div>
+</div>
